@@ -1,7 +1,10 @@
 import streamlit as st
 import pandas as pd
 import joblib
-model = joblib.load('customer_spending_model.pkl')
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+model_path = os.path.join(BASE_DIR, 'customer_spending_model.pkl')
+model = joblib.load(model_path)
 scaler = model['scaler']
 knn = model['knn']
 st.set_page_config(page_title="Customer Spending Prediction",page_icon="🛍️",layout="centered")
