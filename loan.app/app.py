@@ -3,8 +3,14 @@ import streamlit as st
 import pandas as pd
 import pickle
 
-# Load trained model
-with open('loan_model.pkl', 'rb') as file:
+import os
+import pickle
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+model_path = os.path.join(BASE_DIR, "loan_model.pkl")
+
+with open(model_path, "rb") as file:
     model = pickle.load(file)
 
 # Application Title
