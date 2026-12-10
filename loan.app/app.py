@@ -1,16 +1,25 @@
+
 import streamlit as st
 import pandas as pd
 import pickle
+import os
 
-# Load trained model
-with open('loan_model.pkl', 'rb') as file:
+# Load Model
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+model_path = os.path.join(BASE_DIR, "loan_model.pkl")
+
+with open(model_path, "rb") as file:
     model = pickle.load(file)
 
 # Application Title
 st.title("Loan Approval Prediction")
-st.write("Enter Applicant Details to Predict Loan Status")
+st.write("Predict whether a loan application will be Approved or Rejected.")
 
-# Input Fields
+st.divider()
+
+# Applicant Details
+st.subheader("Enter Applicant Details")
+
 income = st.number_input(
     "Applicant Income (₹'000/month)",
     min_value=0,
@@ -35,10 +44,9 @@ employment = st.number_input(
     value=5
 )
 
-# Prediction Button
+# Prediction
 if st.button("Predict Loan Status"):
 
-    # Create input DataFrame
     new_applicant = pd.DataFrame([{
         'Applicant Income': income,
         'Credit Score': credit,
@@ -46,11 +54,11 @@ if st.button("Predict Loan Status"):
         'Employment Years': employment
     }])
 
-    # Make Prediction
     prediction = model.predict(new_applicant)
 
-    # Display Result
-    if prediction[0] == 'Approved':
-        st.success("Loan Status: APPROVED")
+    st.subheader("Prediction Result")
+
+    if prediction[0] == "Approved":
+        st.success("Loan Approved!")
     else:
-        st.error("Loan Status: REJECTED")
+        st.error("Loan Rejected!")
