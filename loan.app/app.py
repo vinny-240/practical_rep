@@ -4,7 +4,7 @@ import pandas as pd
 import pickle
 
 # Load trained model
-with open('loan_model.pkl', 'wb') as file:
+with open('loan_model.pkl', 'r') as file:
     model = pickle.load(file)
 
 # Application Title
