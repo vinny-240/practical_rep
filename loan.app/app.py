@@ -1,23 +1,56 @@
-
 import streamlit as st
-import os
-import pickle
 import pandas as pd
+import pickle
 
-# Check application directory
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Load trained model
+with open('loan_model.pkl', 'rb') as file:
+    model = pickle.load(file)
 
-st.write("Application directory:", BASE_DIR)
-st.write("Files available:", os.listdir(BASE_DIR))
+# Application Title
+st.title("Loan Approval Prediction")
+st.write("Enter Applicant Details to Predict Loan Status")
 
-# Check model file
-model_path = os.path.join(BASE_DIR, "loan_model.pkl")
+# Input Fields
+income = st.number_input(
+    "Applicant Income (₹'000/month)",
+    min_value=0,
+    value=45
+)
 
-st.write("Model file exists:", os.path.exists(model_path))
+credit = st.number_input(
+    "Credit Score",
+    min_value=0,
+    value=750
+)
 
-if os.path.exists(model_path):
-    with open(model_path, "rb") as file:
-        model = pickle.load(file)
-    st.success("Model loaded successfully!")
-else:
-    st.error("loan_model.pkl is not found!")
+loan = st.number_input(
+    "Loan Amount (₹'000)",
+    min_value=0,
+    value=200
+)
+
+employment = st.number_input(
+    "Employment Years",
+    min_value=0,
+    value=5
+)
+
+# Prediction Button
+if st.button("Predict Loan Status"):
+
+    # Create input DataFrame
+    new_applicant = pd.DataFrame([{
+        'Applicant Income': income,
+        'Credit Score': credit,
+        'Loan Amount': loan,
+        'Employment Years': employment
+    }])
+
+    # Make Prediction
+    prediction = model.predict(new_applicant)
+
+    # Display Result
+    if prediction[0] == 'Approved':
+        st.success("Loan Status: APPROVED")
+    else:
+        st.error("Loan Status: REJECTED")
